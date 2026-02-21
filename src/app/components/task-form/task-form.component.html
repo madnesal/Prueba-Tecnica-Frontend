@@ -1,0 +1,30 @@
+<div class="task-form">
+  <h1>{{ isEdit ? 'Editar tarea' : 'Nueva tarea' }}</h1>
+  <form #f="ngForm" (ngSubmit)="submit()">
+    <div>
+      <label for="titulo">Título *</label>
+      <input id="titulo" type="text" [(ngModel)]="task.TITULO" name="TITULO" #titulo="ngModel" required />
+      @if (titulo.invalid && (titulo.touched || f.submitted)) {
+        <span class="error">El título es obligatorio.</span>
+      }
+    </div>
+    <div>
+      <label for="descripcion">Descripción</label>
+      <textarea id="descripcion" [(ngModel)]="task.DESCRIPCION" name="DESCRIPCION"></textarea>
+    </div>
+    <div>
+      <label for="estado">Estado</label>
+      <select id="estado" [(ngModel)]="task.ESTADO" name="ESTADO">
+        <option value="pendiente">pendiente</option>
+        <option value="completada">completada</option>
+      </select>
+    </div>
+    @if (error) {
+      <p class="error">{{ error }}</p>
+    }
+    <div class="actions">
+      <button type="submit" [disabled]="loading">{{ loading ? 'Guardando...' : 'Guardar' }}</button>
+      <a routerLink="/">Cancelar</a>
+    </div>
+  </form>
+</div>

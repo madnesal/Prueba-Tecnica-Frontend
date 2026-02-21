@@ -1,0 +1,8 @@
+.task-form { padding: 1rem; max-width: 500px; }
+.task-form div { margin-bottom: 1rem; }
+.task-form label { display: block; margin-bottom: 0.25rem; }
+.task-form input, .task-form textarea, .task-form select { width: 100%; padding: 0.5rem; box-sizing: border-box; }
+.task-form textarea { min-height: 80px; }
+.error { color: #c00; }
+.actions { margin-top: 1rem; }
+.actions button { margin-right: 0.5rem; }

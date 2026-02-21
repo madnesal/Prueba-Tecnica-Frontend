@@ -1,0 +1,44 @@
+<div class="task-list">
+  <h1>Tareas</h1>
+  <p><a routerLink="/tareas/nueva">Nueva tarea</a></p>
+
+  @if (loading) {
+    <p>Cargando...</p>
+  }
+  @if (error) {
+    <p class="error">{{ error }}</p>
+  }
+  @if (deleteError) {
+    <p class="error">{{ deleteError }}</p>
+  }
+  @if (!loading && !error && tasks.length === 0) {
+    <p>No hay tareas.</p>
+  }
+  @if (!loading && !error && tasks.length > 0) {
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Título</th>
+          <th>Descripción</th>
+          <th>Estado</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (task of tasks; track task.ID) {
+          <tr>
+            <td>{{ task.ID }}</td>
+            <td>{{ task.TITULO }}</td>
+            <td>{{ task.DESCRIPCION || '-' }}</td>
+            <td>{{ task.ESTADO || '-' }}</td>
+            <td>
+              <button type="button" (click)="editTask(task)">Editar</button>
+              <button type="button" (click)="deleteTask(task)">Eliminar</button>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  }
+</div>
